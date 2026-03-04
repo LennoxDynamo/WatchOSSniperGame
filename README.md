@@ -1,18 +1,29 @@
 # Wear OS Laser-Saber Minigame (Prototype)
 
-Dieses Repository enthält einen einfachen Kotlin/Jetpack-Compose-Prototypen für ein Wear-OS-Spiel:
+Dieses Projekt ist jetzt als **Android-Studio-Projekt** vorbereitet, damit du es direkt testen kannst.
 
-- Du steuerst ein **Laserschwert** über die **Lünette/Krone** (`onRotaryScrollEvent`).
-- **Zufällige Klötze** fliegen aus unterschiedlichen Winkeln auf die Mitte zu.
-- Wenn der Schwertwinkel beim Eintreffen passt, gibt es einen Treffer (Score +1).
+## Was das Spiel macht
+- Du steuerst ein **Laserschwert** mit der **Lünette/Krone**.
+- **Zufällige Blöcke** fliegen auf die Mitte zu.
+- Wenn dein Schwertwinkel beim Eintreffen passt, steigt der Score.
 
-## Kernlogik
-- Spawn neuer Blöcke alle ~450ms mit zufälligem Winkel, Speed und Farbe.
-- Bewegungs-/Kollisionsupdate mit ~60 FPS (`delay(16)`).
-- Treffer über Winkelvergleich (`shortestAngleDistance`) nahe am Zentrum.
+## In Android Studio ausprobieren
+1. **Android Studio starten** (aktuelle Version, z. B. Koala oder neuer).
+2. **Open** wählen und den Ordner `WatchOSSniperGame` öffnen.
+3. Warten, bis Gradle-Sync fertig ist.
+4. Einen Wear-OS-Emulator anlegen:
+   - `Tools` → `Device Manager` → `Create Device` → Kategorie **Wear OS**
+   - z. B. "Wear OS Small Round"
+5. Emulator starten.
+6. In der Run-Konfiguration `app` auswählen und auf **Run ▶** klicken.
 
-## Dateien
+## Steuerung
+- Dreh die Maus am Emulator über die Krone/Lünette (oder Hardwarekrone auf echter Uhr), um das Schwert zu drehen.
+
+## Wichtige Dateien
+- `settings.gradle.kts`
+- `build.gradle.kts`
+- `app/build.gradle.kts`
+- `app/src/main/AndroidManifest.xml`
 - `app/src/main/java/com/example/watchossnipergame/MainActivity.kt`
 - `app/src/main/java/com/example/watchossnipergame/LaserSaberGame.kt`
-
-> Hinweis: Dies ist ein leichtgewichtiges Grundgerüst. Für ein vollständiges Projekt fehlen absichtlich Gradle-Dateien/Manifest/Theme-Setup.
